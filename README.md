@@ -1,11 +1,22 @@
 # vcpilot-gui
 
-Control your monitors from the Windows desktop. Put small widgets anywhere on
-it: sliders for brightness, contrast and volume, buttons that switch the input
-("PC", "PS5"), and presets that change all monitors at once.
+[![CI](https://github.com/eaytur/vcpilot-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/eaytur/vcpilot-gui/actions/workflows/ci.yml)
 
-It is a Qt 6 app and uses [libvcpilot](https://github.com/eaytur/libvcpilot) to
-talk to the monitors.
+Control your monitors with widgets on the Windows desktop.
+
+![The app and three widgets on a desktop](docs/desktop.png)
+
+- **Switch inputs** with buttons you name yourself, such as "PC" and "PS5".
+- **Set brightness, contrast and volume** with sliders.
+- **Change all monitors at once** with presets for day, evening and night.
+- **Make your own widgets** from these parts, and choose their icons, colour and
+  size.
+- **Put them anywhere.** They remember their place after a restart and stay
+  visible with Win+D.
+
+It works with monitors that support DDC/CI, which is most external monitors, and
+with laptop screens (brightness only). It is a Qt 6 app and talks to monitors
+through [libvcpilot](https://github.com/eaytur/libvcpilot).
 
 ## Build it
 
@@ -36,6 +47,8 @@ after moving it, so that Windows starts it from the new place.
 
 ### Switching inputs
 
+![The widget editor](docs/editor.png)
+
 The editor shows which input the monitor reports now. "Try it" switches to
 another input and comes back after 10 seconds, which is the safe way to find out
 what your monitor understands. Some monitors use their own numbers instead of
@@ -63,7 +76,8 @@ Settings and widgets are in `%LOCALAPPDATA%\vcpilot-gui\settings.json`.
 | `--background` | Do not open the main window |
 | `--config <folder>` | Keep the settings in another folder |
 
-`build.ps1 -Test` also runs the unit tests.
+`build.ps1 -Test` also runs the unit tests. The C++ code is formatted with
+`clang-format`.
 
 libvcpilot only supports Windows. On Linux the app builds with simulated
 monitors, which is enough to work on the user interface:
@@ -79,8 +93,9 @@ ctest --test-dir build/linux
 | `src/monitors` | Talking to monitors, each on its own thread |
 | `src/widgets` | Widgets, their place on the desktop, and their windows |
 | `src/app` | Settings, tray icon and starting with Windows |
-| `qml` | The user interface |
+| `qml` | The user interface: pages, widget editor, widgets and shared controls |
+| `tests` | Unit tests, and a test on a real Windows desktop |
 
 ## Licence
 
-MIT
+MIT, see [LICENSE](LICENSE). Qt has its own licences.
