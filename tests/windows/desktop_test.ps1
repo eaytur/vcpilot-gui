@@ -24,6 +24,7 @@ public static class Native {
 }
 '@ -ReferencedAssemblies System.Drawing.Primitives, System.Runtime.InteropServices
 
+$env:QT_FORCE_STDERR_LOGGING = '1'
 $title = 'Desk test'
 $widget = @{
     name = $title
@@ -46,7 +47,7 @@ function Screenshot($name) {
 # The app adds its own name to window titles.
 function Find-Widget {
     foreach ($text in $title, "$title - vcpilot", "$title — vcpilot") {
-        $window = [Native]::FindWindow($null, $text)
+        $window = [Native]::FindWindow([NullString]::Value, $text)
         if ($window -ne [IntPtr]::Zero) { return $window }
     }
     return [IntPtr]::Zero
@@ -55,6 +56,8 @@ function Find-Widget {
 function Check($what, $condition) {
     if (-not $condition) {
         Screenshot 'failed'
+        Get-Content "$screenshots\app.log"
+        Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle | Out-Host
         throw "FAILED: $what"
     }
     Write-Host "ok: $what"
@@ -77,7 +80,7 @@ function Test-OnScreen {
 }
 
 function Start-App {
-    $process = Start-Process $program '--demo', '--background', '--config', $config -PassThru
+    $process = Start-Process $program '--demo', '--background', '--config', $config -PassThru -RedirectStandardError "$screenshots\app.log"
     Start-Sleep 5
     Check 'the app is running' (-not $process.HasExited)
     return $process
@@ -88,7 +91,7 @@ Screenshot '1-started'
 Check 'the widget exists' ((Find-Widget) -ne [IntPtr]::Zero)
 $place = Get-Place
 Write-Host "The widget is at $place"
-$desktop = [Native]::FindWindow('Progman', $null)
+$desktop = [Native]::FindWindow('Progman', [NullString]::Value)
 Check 'the widget belongs to the desktop' ([Native]::GetWindow((Find-Widget), 4) -eq $desktop)
 
 $shell = New-Object -ComObject Shell.Application
