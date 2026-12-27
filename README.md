@@ -28,9 +28,10 @@ run this in the project folder:
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-The app is then `build\vcpilot-gui\bin\vcpilot-gui.exe`. The folder `build\vcpilot-gui` has everything it needs, so
-you can move it, for example to `%LOCALAPPDATA%\Programs`. Start the app once
-after moving it, so that Windows starts it from the new place.
+The app is then `build\vcpilot-gui\bin\vcpilot-gui.exe`. The folder
+`build\vcpilot-gui` has everything it needs, so you can move it, for example to
+`%LOCALAPPDATA%\Programs`. Start the app once after moving it, so that Windows
+starts it from the new place.
 
 ## Use it
 
