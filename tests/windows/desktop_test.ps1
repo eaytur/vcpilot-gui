@@ -95,6 +95,7 @@ Check 'the widget exists' ((Find-Widget) -ne [IntPtr]::Zero)
 $place = Get-Place
 Write-Host "The widget is at $place"
 $desktop = [Native]::FindWindow('Progman', [NullString]::Value)
+Write-Host "The desktop is $desktop, the widget's owner is $([Native]::GetWindow((Find-Widget), 4))"
 Check 'the widget belongs to the desktop' ([Native]::GetWindow((Find-Widget), 4) -eq $desktop)
 
 $shell = New-Object -ComObject Shell.Application

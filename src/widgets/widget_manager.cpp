@@ -176,8 +176,8 @@ void WidgetManager::syncWindow(const QJsonObject& widget) {
     if (auto* window = createWindow(widget)) {
         windows_[id] = window;
         placeWindow(id);
-        if (!onTop) desktop_.attach(*window);
         window->show();
+        if (!onTop) desktop_.attach(*window);  // showing a window resets its owner
     }
 }
 
