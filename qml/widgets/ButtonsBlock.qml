@@ -37,6 +37,15 @@ Item {
 
     implicitHeight: grid.implicitHeight
 
+    // Notices when the input changes without this app, for example because a
+    // console was turned off.
+    Timer {
+        interval: 5000
+        repeat: true
+        running: Monitors.awake && block.config.type === "inputs"
+        onTriggered: block.monitors.forEach(monitor => monitor.input.poll())
+    }
+
     GridLayout {
         id: grid
         width: parent.width

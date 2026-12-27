@@ -55,6 +55,9 @@ another input and comes back after 10 seconds, which is the safe way to find out
 what your monitor understands. Some monitors use their own numbers instead of
 the standard ones: choose "Other number" for those.
 
+The app checks the input every few seconds, so a widget also follows when the
+monitor switches by itself. It pauses while Windows has turned the screens off.
+
 After a switch the monitor may ignore the computer until you switch back with
 the button on the monitor.
 

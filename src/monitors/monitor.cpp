@@ -1,12 +1,23 @@
 #include "monitor.hpp"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
+#include <utility>
 
 using namespace std::chrono_literals;
 
+namespace {
+
+constexpr std::chrono::seconds shortestPollGap = 4s;
+constexpr std::chrono::seconds longestPollGap = 60s;
+/// A monitor that is switching may still report the old input.
+constexpr std::chrono::seconds settleTime = 8s;
+
+}  // namespace
+
 MonitorControl::MonitorControl(Monitor& monitor, Setting setting)
-    : monitor_(monitor), setting_(setting) {
+    : monitor_(monitor), setting_(setting), pollGap_(shortestPollGap) {
     retrySend_.setSingleShot(true);
     retrySend_.setInterval(2s);
     connect(&retrySend_, &QTimer::timeout, this, &MonitorControl::send);
@@ -27,6 +38,7 @@ void MonitorControl::want(int value, int attempts) {
     shown_ = value;
     wanted_ = value;
     attemptsLeft_ = attempts;
+    nextPoll_.setRemainingTime(settleTime);
     retrySend_.stop();
     if (!sending_) send();
     emit changed();
@@ -74,8 +86,19 @@ void MonitorControl::refresh() {
         [this](const DeviceResult<int>& result) { onRead(result); });
 }
 
+void MonitorControl::poll() {
+    if (reading_ || busy() || retryRead_.isActive() || !nextPoll_.hasExpired()) return;
+    polling_ = true;
+    refresh();
+}
+
 void MonitorControl::onRead(const DeviceResult<int>& result) {
     reading_ = false;
+    if (std::exchange(polling_, false)) {
+        pollGap_ = result ? shortestPollGap : std::min(pollGap_ * 2, longestPollGap);
+        nextPoll_.setRemainingTime(pollGap_);
+        if (!result && confirmed_ >= 0) return;  // the next poll tries again
+    }
     if (result) {
         failedReads_ = 0;
         confirmed_ = *result;

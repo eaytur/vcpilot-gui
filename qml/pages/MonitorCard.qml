@@ -12,6 +12,13 @@ Card {
 
     implicitHeight: column.implicitHeight + 2 * padding
 
+    Timer {
+        interval: 5000
+        repeat: true
+        running: Monitors.awake
+        onTriggered: card.monitor.input.poll()
+    }
+
     ColumnLayout {
         id: column
         width: parent.width

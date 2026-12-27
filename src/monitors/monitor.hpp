@@ -4,9 +4,11 @@
 #include "worker.hpp"
 
 #include <QtQmlIntegration/qqmlintegration.h>
+#include <QDeadlineTimer>
 #include <QObject>
 #include <QTimer>
 
+#include <chrono>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -38,6 +40,10 @@ public:
     /// Like set(), but tries again a few times if the monitor does not answer.
     void setPersistently(int value);
     void refresh();
+    /// Reads the value again if the last time was a while ago, to notice
+    /// changes made on the monitor itself. Quiet and less often when the
+    /// monitor does not answer.
+    Q_INVOKABLE void poll();
 
 signals:
     void changed();
@@ -58,6 +64,9 @@ private:
     std::optional<int> wanted_;
     int attemptsLeft_ = 0;
     int failedReads_ = 0;
+    bool polling_ = false;
+    std::chrono::seconds pollGap_;
+    QDeadlineTimer nextPoll_;
     QTimer retrySend_;
     QTimer retryRead_;
 };

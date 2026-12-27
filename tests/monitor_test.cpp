@@ -15,6 +15,8 @@ struct Script {
     std::vector<std::pair<Setting, int>> writes;
     int failures = 0;  ///< So many of the next writes get no answer.
     int delay = 0;     ///< Milliseconds for each write.
+    int reads = 0;
+    bool silent = false;  ///< Reads get no answer.
 
     int writeCount() {
         const std::lock_guard lock(mutex);
@@ -30,6 +32,8 @@ public:
 
     DeviceResult<int> read(Setting setting) override {
         const std::lock_guard lock(script_->mutex);
+        ++script_->reads;
+        if (script_->silent) return std::unexpected(DeviceError{DeviceError::Kind::NoAnswer, {}});
         const auto found = script_->values.find(setting);
         if (found == script_->values.end()) {
             return std::unexpected(DeviceError{DeviceError::Kind::NotSupported, {}});
@@ -60,6 +64,11 @@ class MonitorTest : public QObject {
 
     std::shared_ptr<Script> script_;
     std::unique_ptr<Monitor> monitor_;
+
+    int readCount() {
+        const std::lock_guard lock(script_->mutex);
+        return script_->reads;
+    }
 
 private slots:
     void init() {
@@ -106,6 +115,47 @@ private slots:
         monitor_->brightness()->set(60);
         QTRY_VERIFY(monitor_->problem().isEmpty());
         QCOMPARE(monitor_->brightness()->value(), 60);
+    }
+
+    void noticesAnInputChangedOnTheMonitor() {
+        {
+            const std::lock_guard lock(script_->mutex);
+            script_->values[Setting::Input] = 0x11;
+        }
+        monitor_->input()->poll();
+        QTRY_COMPARE(monitor_->input()->value(), 0x11);
+    }
+
+    void doesNotPollTooOften() {
+        monitor_->input()->poll();
+        QTest::qWait(100);
+        const int reads = readCount();
+        for (int i = 0; i < 10; ++i) monitor_->input()->poll();
+        QTest::qWait(100);
+        QCOMPARE(readCount(), reads);
+    }
+
+    void waitsWithPollingAfterASwitch() {
+        monitor_->input()->set(0x11);
+        QTRY_VERIFY(!monitor_->input()->busy());
+        const int reads = readCount();
+        monitor_->input()->poll();
+        QTest::qWait(100);
+        QCOMPARE(readCount(), reads);
+    }
+
+    void staysQuietWhenAPollFails() {
+        const int reads = readCount();
+        {
+            const std::lock_guard lock(script_->mutex);
+            script_->silent = true;
+        }
+        monitor_->input()->poll();
+        QTRY_COMPARE(readCount(), reads + 1);
+        QTest::qWait(3500);  // longer than the first retry of a normal read
+        QCOMPARE(readCount(), reads + 1);
+        QCOMPARE(monitor_->input()->value(), 0x0F);
+        QCOMPARE(monitor_->problem(), "");
     }
 
     void sendsAnInputSwitchOnce() {
