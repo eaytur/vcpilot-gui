@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -66,7 +68,7 @@ Card {
                 { control: card.monitor.volume, icon: "volume", text: qsTr("Volume") }
             ]
 
-            WidgetSlider {
+            SettingSlider {
                 required property var modelData
                 readonly property MonitorControl control: modelData.control
 

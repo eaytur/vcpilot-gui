@@ -49,21 +49,9 @@ RowLayout {
         onClicked: tryDialog.open()
     }
 
-    Dialog {
+    TryInputDialog {
         id: tryDialog
-        anchors.centerIn: Overlay.overlay
-        width: 440
-        modal: true
-        title: qsTr("Try %1?").arg(Monitors.inputName(inputEditor.value))
-        standardButtons: Dialog.Ok | Dialog.Cancel
-        onAccepted: inputEditor.monitor.tryInput(inputEditor.value)
-
-        Label {
-            width: parent.width
-            wrapMode: Text.WordWrap
-            text: qsTr("%1 switches now, and back after 10 seconds. The screen may stay black during that time. "
-                       + "Some monitors ignore the way back. If yours does, use the input button on the monitor itself.")
-                  .arg(inputEditor.monitor?.name ?? "")
-        }
+        monitor: inputEditor.monitor
+        input: inputEditor.value
     }
 }

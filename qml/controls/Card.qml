@@ -1,6 +1,8 @@
 import QtQuick
 
 Rectangle {
+    id: card
+
     default property alias content: inner.data
     property int padding: 20
 
@@ -13,6 +15,6 @@ Rectangle {
     Item {
         id: inner
         anchors.fill: parent
-        anchors.margins: parent.padding
+        anchors.margins: card.padding
     }
 }

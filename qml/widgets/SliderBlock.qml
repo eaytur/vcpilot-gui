@@ -18,7 +18,7 @@ Item {
 
     implicitHeight: slider.implicitHeight
 
-    WidgetSlider {
+    SettingSlider {
         id: slider
         width: parent.width
         known: block.first !== null && block.first.value >= 0

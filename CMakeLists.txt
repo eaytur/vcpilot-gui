@@ -11,7 +11,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Network Qml Quick Quic
 qt_standard_project_setup(REQUIRES 6.8)
 
 if(MSVC)
-    add_compile_options(/W4 /utf-8 /permissive-)
+    # C4702, unreachable code, only comes from inside the Qt headers.
+    add_compile_options(/W4 /wd4702 /utf-8 /permissive-)
 else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
@@ -34,19 +35,46 @@ target_link_libraries(vcpilot_gui_logic PUBLIC Qt6::Core Qt6::Gui)
 qt_add_executable(vcpilot-gui WIN32 src/main.cpp)
 qt_add_resources(vcpilot-gui assets PREFIX "/" FILES assets/vcpilot.png)
 
-set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(qml_files
-    BlockEditor ButtonsBlock Card ChoiceBox Hint Icon IconButton IconPicker InputEditor InputStatus
-    ItemEditor LookEditor Main MonitorCard MonitorPicker MonitorsPage PresetEditor ScrollPage SettingRow
-    SettingsPage Sidebar SliderBlock TemplateButton Theme WidgetCard WidgetEditor WidgetSlider
-    WidgetTheme WidgetView WidgetWindow WidgetsPage
+    qml/Main.qml
+    qml/Sidebar.qml
+    qml/Theme.qml
+    qml/controls/Card.qml
+    qml/controls/ChoiceBox.qml
+    qml/controls/Hint.qml
+    qml/controls/Icon.qml
+    qml/controls/IconButton.qml
+    qml/controls/ScrollPage.qml
+    qml/controls/SettingRow.qml
+    qml/controls/SettingSlider.qml
+    qml/editor/BlockEditor.qml
+    qml/editor/IconPicker.qml
+    qml/editor/InputEditor.qml
+    qml/editor/InputStatus.qml
+    qml/editor/ItemEditor.qml
+    qml/editor/LookEditor.qml
+    qml/editor/MonitorPicker.qml
+    qml/editor/PresetEditor.qml
+    qml/editor/TryInputDialog.qml
+    qml/editor/WidgetEditor.qml
+    qml/pages/MonitorCard.qml
+    qml/pages/MonitorsPage.qml
+    qml/pages/SettingsPage.qml
+    qml/pages/TemplateButton.qml
+    qml/pages/WidgetCard.qml
+    qml/pages/WidgetsPage.qml
+    qml/widgets/ButtonsBlock.qml
+    qml/widgets/SliderBlock.qml
+    qml/widgets/WidgetTheme.qml
+    qml/widgets/WidgetView.qml
+    qml/widgets/WidgetWindow.qml
 )
-list(TRANSFORM qml_files PREPEND qml/)
-list(TRANSFORM qml_files APPEND .qml)
+# All files belong to one QML module, whatever folder they are in.
 foreach(file IN LISTS qml_files)
     get_filename_component(name ${file} NAME)
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
+set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(vcpilot-gui
     URI VcpilotGui
