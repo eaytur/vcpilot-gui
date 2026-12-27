@@ -39,7 +39,7 @@ set(qml_files
     BlockEditor ButtonsBlock Card ChoiceBox Hint Icon IconButton IconPicker InputEditor InputStatus
     ItemEditor LookEditor Main MonitorCard MonitorPicker MonitorsPage PresetEditor ScrollPage SettingRow
     SettingsPage Sidebar SliderBlock TemplateButton Theme WidgetCard WidgetEditor WidgetSlider
-    WidgetView WidgetWindow WidgetsPage
+    WidgetTheme WidgetView WidgetWindow WidgetsPage
 )
 list(TRANSFORM qml_files PREPEND qml/)
 list(TRANSFORM qml_files APPEND .qml)

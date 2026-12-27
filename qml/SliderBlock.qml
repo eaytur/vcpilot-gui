@@ -6,7 +6,7 @@ Item {
 
     required property var config
     required property var monitors
-    required property WidgetView view
+    required property WidgetTheme theme
 
     readonly property var info: ({
         brightness: { label: qsTr("Brightness"), icon: "sun" },
@@ -25,10 +25,10 @@ Item {
         value: block.first ? Math.max(0, block.first.value) : 0
         label: block.info.label
         iconName: block.info.icon
-        accent: block.view.accent
-        foreground: block.view.foreground
-        track: block.view.raised
-        unit: block.view.unit
+        accent: block.theme.accent
+        foreground: block.theme.foreground
+        track: block.theme.raised
+        unit: block.theme.unit
         onMoved: block.controls.forEach(control => control.set(value))
     }
 }

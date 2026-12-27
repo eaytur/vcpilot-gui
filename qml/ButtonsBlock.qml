@@ -8,7 +8,7 @@ Item {
 
     required property var config
     required property var monitors
-    required property WidgetView view
+    required property WidgetTheme theme
 
     readonly property int columns: Math.max(1, Math.min(3, config.items.length))
 
@@ -39,8 +39,8 @@ Item {
         id: grid
         width: parent.width
         columns: block.columns
-        columnSpacing: 8 * block.view.unit
-        rowSpacing: 8 * block.view.unit
+        columnSpacing: 8 * block.theme.unit
+        rowSpacing: 8 * block.theme.unit
         uniformCellWidths: true
 
         Repeater {
@@ -51,10 +51,10 @@ Item {
 
                 required property var modelData
                 readonly property bool active: block.isActive(modelData)
-                readonly property color ink: active ? block.view.accentText : block.view.foreground
+                readonly property color ink: active ? block.theme.accentText : block.theme.foreground
 
                 Layout.fillWidth: true
-                implicitHeight: 64 * block.view.unit
+                implicitHeight: 64 * block.theme.unit
                 enabled: block.monitors.length > 0
                 text: modelData.name
                 scale: pressed ? 0.96 : 1
@@ -63,19 +63,19 @@ Item {
                 Behavior on scale { NumberAnimation { duration: 90 } }
 
                 background: Rectangle {
-                    radius: 10 * block.view.unit
-                    color: button.active ? block.view.accent
-                         : button.hovered ? block.view.hover : block.view.raised
+                    radius: 10 * block.theme.unit
+                    color: button.active ? block.theme.accent
+                         : button.hovered ? block.theme.hover : block.theme.raised
                     border.width: button.visualFocus ? 2 : 0
-                    border.color: block.view.foreground
+                    border.color: block.theme.foreground
                 }
                 contentItem: ColumnLayout {
-                    spacing: 5 * block.view.unit
+                    spacing: 5 * block.theme.unit
 
                     Icon {
                         name: button.modelData.icon
                         color: button.ink
-                        size: 21 * block.view.unit
+                        size: 21 * block.theme.unit
                         Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
                     }
                     Text {
@@ -83,7 +83,7 @@ Item {
                         color: button.ink
                         elide: Text.ElideRight
                         horizontalAlignment: Text.AlignHCenter
-                        font { pixelSize: 12.5 * block.view.unit; weight: button.active ? Font.DemiBold : Font.Normal }
+                        font { pixelSize: 12.5 * block.theme.unit; weight: button.active ? Font.DemiBold : Font.Normal }
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignTop
                         Layout.leftMargin: 4
