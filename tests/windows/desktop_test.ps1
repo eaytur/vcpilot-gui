@@ -99,8 +99,6 @@ Write-Host "The desktop is $desktop, the widget's owner is $([Native]::GetWindow
 Check 'the widget belongs to the desktop' ([Native]::GetWindow((Find-Widget), 4) -eq $desktop)
 
 $shell = New-Object -ComObject Shell.Application
-$shell.MinimizeAll()
-Start-Sleep 2
 $shell.ToggleDesktop()
 Start-Sleep 2
 Screenshot '2-show-desktop'
