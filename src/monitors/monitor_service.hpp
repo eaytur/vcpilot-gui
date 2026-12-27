@@ -44,7 +44,6 @@ public:
 signals:
     void listChanged();
     void scanningChanged();
-    void namesChanged();
 
 private:
     void onScanned(DeviceResult<DeviceList>& result);

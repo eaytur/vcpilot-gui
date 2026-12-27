@@ -20,9 +20,9 @@ struct InputSource {
 
 // The numbers come from the MCCS standard for monitors.
 constexpr InputSource inputSources[] = {
-    {0x0F, "DisplayPort 1"}, {0x10, "DisplayPort 2"}, {0x11, "HDMI 1"}, {0x12, "HDMI 2"},
-    {0x1B, "USB-C"},         {0x03, "DVI 1"},         {0x04, "DVI 2"},  {0x01, "VGA 1"},
-    {0x02, "VGA 2"},
+    {0x0F, "DisplayPort 1"}, {0x10, "DisplayPort 2"}, {0x11, "HDMI 1"},
+    {0x12, "HDMI 2"},        {0x1B, "USB-C"},         {0x03, "DVI 1"},
+    {0x04, "DVI 2"},         {0x01, "VGA 1"},         {0x02, "VGA 2"},
 };
 
 }  // namespace
@@ -51,7 +51,8 @@ QList<QObject*> MonitorService::list() const {
 QVariantList MonitorService::commonInputs() const {
     QVariantList inputs;
     for (const auto& source : inputSources) {
-        inputs.append(QVariantMap{{"name", QString::fromLatin1(source.name)}, {"value", source.value}});
+        inputs.append(
+            QVariantMap{{"name", QString::fromLatin1(source.name)}, {"value", source.value}});
     }
     return inputs;
 }
@@ -65,8 +66,8 @@ void MonitorService::rescan() {
     emit scanningChanged();
     worker_.post([this, backend = backend_] {
         auto result = std::make_shared<DeviceResult<DeviceList>>(backend->list());
-        QMetaObject::invokeMethod(this, [this, result] { onScanned(*result); },
-                                  Qt::QueuedConnection);
+        QMetaObject::invokeMethod(
+            this, [this, result] { onScanned(*result); }, Qt::QueuedConnection);
     });
 }
 
@@ -137,7 +138,6 @@ void MonitorService::rename(const QString& id, const QString& name) {
     for (const auto& monitor : monitors_) {
         if (monitor->id() == id) monitor->setName(trimmed);
     }
-    emit namesChanged();
 }
 
 QString MonitorService::inputName(int input) const {
