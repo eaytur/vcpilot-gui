@@ -90,11 +90,8 @@ else()
 endif()
 
 # Puts the program and the parts of Qt that it needs into one folder.
-install(TARGETS vcpilot-gui RUNTIME DESTINATION .)
+install(TARGETS vcpilot-gui)
 if(WIN32)
-    set(QT_DEPLOY_BIN_DIR .)
-    set(QT_DEPLOY_QML_DIR qml)
-    set(QT_DEPLOY_PLUGINS_DIR plugins)
     qt_generate_deploy_qml_app_script(TARGET vcpilot-gui OUTPUT_SCRIPT deploy_script)
     install(SCRIPT ${deploy_script})
 endif()

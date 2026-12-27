@@ -78,6 +78,7 @@ if ($Test) {
 }
 
 Step 'Collecting the files'
+if (Test-Path $app) { Remove-Item $app -Recurse }  # nothing old may stay behind
 Run cmake --install "$build\cmake" --config Release --prefix $app
 
-Write-Host "`nDone. Start $app\vcpilot-gui.exe" -ForegroundColor Green
+Write-Host "`nDone. Start $app\bin\vcpilot-gui.exe" -ForegroundColor Green

@@ -3,7 +3,7 @@
 # visible with "Show desktop", and survives a restart of Windows Explorer.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot)
-$program = "$root\build\vcpilot-gui\vcpilot-gui.exe"
+$program = "$root\build\vcpilot-gui\bin\vcpilot-gui.exe"
 $screenshots = "$root\build\screenshots"
 $config = Join-Path ([IO.Path]::GetTempPath()) 'vcpilot-gui-test'
 New-Item -ItemType Directory -Force $screenshots, $config | Out-Null
