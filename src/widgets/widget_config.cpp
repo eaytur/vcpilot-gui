@@ -37,7 +37,8 @@ QJsonObject normalizeItem(const QJsonObject& item, bool isInput) {
         result["value"] = value;
     } else {
         for (const auto& setting : settings) {
-            if (item[setting].isDouble()) result[setting] = std::clamp(item[setting].toInt(), 0, 100);
+            if (item[setting].isDouble())
+                result[setting] = std::clamp(item[setting].toInt(), 0, 100);
         }
     }
     return result;
@@ -105,11 +106,13 @@ QJsonObject widgetFromTemplate(const QString& name, const QString& monitor, int 
         blocks.append(QJsonObject{
             {"type", "inputs"},
             {"monitor", monitor},
-            {"items", QJsonArray{QJsonObject{{"name", "PC"}, {"icon", "desktop"}, {"value", pc}},
-                                 QJsonObject{{"name", "PS5"}, {"icon", "gamepad"}, {"value", console}}}}});
+            {"items",
+             QJsonArray{QJsonObject{{"name", "PC"}, {"icon", "desktop"}, {"value", pc}},
+                        QJsonObject{{"name", "PS5"}, {"icon", "gamepad"}, {"value", console}}}}});
     } else if (name == "sliders") {
         title = tr("Monitor");
-        blocks = {slider("brightness", monitor), slider("contrast", monitor), slider("volume", monitor)};
+        blocks = {slider("brightness", monitor), slider("contrast", monitor),
+                  slider("volume", monitor)};
     } else if (name == "presets") {
         title = tr("Brightness");
         blocks = {slider("brightness", "all"),

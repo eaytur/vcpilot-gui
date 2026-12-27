@@ -45,7 +45,8 @@ int main(int argc, char* argv[]) {
     QCommandLineParser parser;
     parser.addHelpOption();
     parser.addVersionOption();
-    const QCommandLineOption background("background", "Only show the widgets, not the main window.");
+    const QCommandLineOption background("background",
+                                        "Only show the widgets, not the main window.");
     const QCommandLineOption demoOption("demo", "Use simulated monitors, and separate settings.");
     const QCommandLineOption configOption("config", "Folder for the settings.", "folder");
     parser.addOptions({background, demoOption, configOption});

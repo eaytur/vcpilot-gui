@@ -3,9 +3,9 @@
 #include "device.hpp"
 #include "worker.hpp"
 
+#include <QtQmlIntegration/qqmlintegration.h>
 #include <QObject>
 #include <QTimer>
-#include <QtQmlIntegration/qqmlintegration.h>
 
 #include <functional>
 #include <memory>

@@ -289,7 +289,8 @@ void WidgetManager::showMenu(const QString& id) {
         auto* action = menu->addAction(text);
         action->setCheckable(true);
         action->setChecked(widget[key].toBool());
-        connect(action, &QAction::triggered, this, [this, id, key](bool on) { change(id, key, on); });
+        connect(action, &QAction::triggered, this,
+                [this, id, key](bool on) { change(id, key, on); });
     };
     addSwitch(tr("Lock position"), "locked");
     addSwitch(tr("Keep above other windows"), "onTop");

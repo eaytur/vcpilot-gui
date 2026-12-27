@@ -10,7 +10,8 @@ class PlacementTest : public QObject {
 
 private slots:
     void returnsToTheSameSpot() {
-        for (const QPoint spot : {QPoint(16, 16), QPoint(1600, 30), QPoint(900, 700), QPoint(0, 920)}) {
+        for (const QPoint spot :
+             {QPoint(16, 16), QPoint(1600, 30), QPoint(900, 700), QPoint(0, 920)}) {
             const auto place = placeOf({spot, size_}, area_, "A");
             QCOMPARE(placeFromJson(toJson(place)), place);
             QCOMPARE(positionFor(place, size_, area_), spot);
@@ -25,7 +26,8 @@ private slots:
 
     void staysInItsCornerWhenTheResolutionChanges() {
         const auto place = placeOf({QPoint(1920 - 256 - 16, 1040 - 120 - 16), size_}, area_, "A");
-        QCOMPARE(positionFor(place, size_, {0, 0, 2560, 1400}), QPoint(2560 - 256 - 16, 1400 - 120 - 16));
+        QCOMPARE(positionFor(place, size_, {0, 0, 2560, 1400}),
+                 QPoint(2560 - 256 - 16, 1400 - 120 - 16));
     }
 
     void neverLeavesTheScreen() {
@@ -35,7 +37,9 @@ private slots:
     }
 
     void showsTheUpperLeftPartOfATooLargeWidget() {
-        QCOMPARE(positionFor({.screen = "A", .right = true, .bottom = true}, {900, 700}, {0, 0, 800, 600}), QPoint(0, 0));
+        QCOMPARE(positionFor({.screen = "A", .right = true, .bottom = true}, {900, 700},
+                             {0, 0, 800, 600}),
+                 QPoint(0, 0));
     }
 
     void snapsToEdgesAndNeighbours() {

@@ -27,9 +27,10 @@ App::App(ConfigFile& config, QQmlEngine& engine, bool demo)
     tray_.setIcon(QGuiApplication::windowIcon());
     tray_.setToolTip(QGuiApplication::applicationDisplayName());
     tray_.setContextMenu(trayMenu_.get());
-    connect(&tray_, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
-        if (reason == QSystemTrayIcon::Trigger) showMainWindow();
-    });
+    connect(&tray_, &QSystemTrayIcon::activated, this,
+            [this](QSystemTrayIcon::ActivationReason reason) {
+                if (reason == QSystemTrayIcon::Trigger) showMainWindow();
+            });
     tray_.show();
 }
 

@@ -30,8 +30,11 @@ int nearest(int value, const QList<int>& candidates) {
 }  // namespace
 
 QJsonObject toJson(const Place& place) {
-    return {{"screen", place.screen}, {"right", place.right}, {"bottom", place.bottom},
-            {"x", place.x},           {"y", place.y}};
+    return {{"screen", place.screen},
+            {"right", place.right},
+            {"bottom", place.bottom},
+            {"x", place.x},
+            {"y", place.y}};
 }
 
 Place placeFromJson(const QJsonObject& json) {
@@ -83,7 +86,8 @@ QPoint freeSpot(const QSize& window, const QRect& area, const QList<QRect>& othe
         for (int y = firstY; y + window.height() + margin <= area.y() + area.height(); y += step) {
             const QRect spot(QPoint(x, y), window);
             const auto taken = [&](const QRect& other) {
-                return other.adjusted(-margin + 1, -margin + 1, margin - 1, margin - 1).intersects(spot);
+                return other.adjusted(-margin + 1, -margin + 1, margin - 1, margin - 1)
+                    .intersects(spot);
             };
             if (std::ranges::none_of(others, taken)) return spot.topLeft();
         }

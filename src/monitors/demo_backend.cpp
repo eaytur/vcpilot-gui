@@ -54,8 +54,10 @@ class DemoBackend final : public Backend {
 public:
     DemoBackend() {
         using enum Setting;
-        add({"DEMO-27", "Demo 27 inch", false}, {{Brightness, 70}, {Contrast, 75}, {Volume, 30}, {Input, 0x0F}}, 9);
-        add({"DEMO-24", "Demo 24 inch", false}, {{Brightness, 55}, {Contrast, 60}, {Input, 0x0F}}, 0);
+        add({"DEMO-27", "Demo 27 inch", false},
+            {{Brightness, 70}, {Contrast, 75}, {Volume, 30}, {Input, 0x0F}}, 9);
+        add({"DEMO-24", "Demo 24 inch", false}, {{Brightness, 55}, {Contrast, 60}, {Input, 0x0F}},
+            0);
         add({"DEMO-LAPTOP", "Laptop screen", true}, {{Brightness, 80}}, 0);
     }
 

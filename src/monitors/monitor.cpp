@@ -165,12 +165,8 @@ void Monitor::onFailure(const DeviceError& error) {
         case DeviceError::Kind::NoAnswer:
             setProblem(tr("Not answering right now. This usually passes, try again in a moment."));
             break;
-        case DeviceError::Kind::Gone:
-            emit gone();
-            break;
-        case DeviceError::Kind::Other:
-            setProblem(error.details);
-            break;
+        case DeviceError::Kind::Gone: emit gone(); break;
+        case DeviceError::Kind::Other: setProblem(error.details); break;
     }
 }
 

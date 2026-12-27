@@ -29,9 +29,10 @@ private slots:
              {"blocks",
               QJsonArray{QJsonObject{{"type", "standby"}},
                          QJsonObject{{"type", "slider"}, {"setting", "power"}},
-                         QJsonObject{{"type", "inputs"},
-                                     {"items", QJsonArray{QJsonObject{{"name", "TV"}, {"value", 700}},
-                                                          QJsonObject{{"name", "PC"}, {"value", 15}}}}}}}});
+                         QJsonObject{
+                             {"type", "inputs"},
+                             {"items", QJsonArray{QJsonObject{{"name", "TV"}, {"value", 700}},
+                                                  QJsonObject{{"name", "PC"}, {"value", 15}}}}}}}});
         QCOMPARE(widget["look"].toObject()["opacity"].toInt(), 40);
         QCOMPARE(widget["look"].toObject()["theme"].toString(), "auto");
         const auto blocks = widget["blocks"].toArray();
@@ -44,9 +45,11 @@ private slots:
 
     void theSwitcherStartsWithTheCurrentInput() {
         const auto first = [](int current) {
-            const auto block = widgetFromTemplate("inputs", "M", current)["blocks"].toArray()[0].toObject();
+            const auto block =
+                widgetFromTemplate("inputs", "M", current)["blocks"].toArray()[0].toObject();
             const auto items = block["items"].toArray();
-            return std::pair(items[0].toObject()["value"].toInt(), items[1].toObject()["value"].toInt());
+            return std::pair(items[0].toObject()["value"].toInt(),
+                             items[1].toObject()["value"].toInt());
         };
         QCOMPARE(first(0x10), std::pair(0x10, 0x11));
         QCOMPARE(first(0x11), std::pair(0x11, 0x0F));
