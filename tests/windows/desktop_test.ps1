@@ -57,6 +57,9 @@ function Check($what, $condition) {
     if (-not $condition) {
         Screenshot 'failed'
         Get-Content "$screenshots\app.log"
+        if ($process.HasExited) { Write-Host ('Exit code 0x{0:X8}' -f $process.ExitCode) }
+        Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error' } -MaxEvents 3 -ErrorAction SilentlyContinue |
+            ForEach-Object Message | Out-Host
         Get-Process | Where-Object MainWindowTitle | Format-Table Name, MainWindowTitle | Out-Host
         throw "FAILED: $what"
     }
