@@ -84,6 +84,7 @@ qt_add_qml_module(vcpilot-gui
         src/app/app.hpp
         src/app/autostart.cpp
         src/app/autostart.hpp
+        src/monitors/display_power.hpp
         src/monitors/monitor.cpp
         src/monitors/monitor.hpp
         src/monitors/monitor_service.cpp
@@ -106,15 +107,19 @@ if(WIN32)
     find_package(vcpilot CONFIG REQUIRED)
     target_sources(vcpilot-gui PRIVATE
         assets/vcpilot.rc
+        src/monitors/display_power_windows.cpp
         src/monitors/libvcpilot_backend.cpp
         src/widgets/desktop_layer_windows.cpp
     )
     target_compile_definitions(vcpilot-gui PRIVATE VCPILOT_GUI_HAS_LIBVCPILOT NOMINMAX)
-    target_link_libraries(vcpilot-gui PRIVATE vcpilot::vcpilot)
+    target_link_libraries(vcpilot-gui PRIVATE vcpilot::vcpilot powrprof)
 else()
     # libvcpilot only supports Windows. Elsewhere the app runs with simulated
     # monitors, which is enough to work on the user interface.
-    target_sources(vcpilot-gui PRIVATE src/widgets/desktop_layer_other.cpp)
+    target_sources(vcpilot-gui PRIVATE
+        src/monitors/display_power_other.cpp
+        src/widgets/desktop_layer_other.cpp
+    )
 endif()
 
 # Puts the program and the parts of Qt that it needs into one folder.

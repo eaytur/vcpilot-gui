@@ -30,6 +30,7 @@ constexpr InputSource inputSources[] = {
 MonitorService::MonitorService(std::unique_ptr<Backend> backend, ConfigFile& config)
     : config_(config), backend_(std::move(backend)) {
     instance = this;
+    connect(&power_, &DisplayPower::changed, this, &MonitorService::awakeChanged);
     rescanSoon_.setSingleShot(true);
     connect(&rescanSoon_, &QTimer::timeout, this, &MonitorService::rescan);
     rescan();

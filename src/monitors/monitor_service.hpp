@@ -1,5 +1,6 @@
 #pragma once
 
+#include "display_power.hpp"
 #include "monitor.hpp"
 
 #include <QObject>
@@ -20,6 +21,9 @@ class MonitorService : public QObject {
     Q_PROPERTY(QList<QObject*> list READ list NOTIFY listChanged FINAL)
     Q_PROPERTY(bool scanning READ scanning NOTIFY scanningChanged FINAL)
     Q_PROPERTY(QString problem READ problem NOTIFY scanningChanged FINAL)
+    /// False while Windows has turned the screens off. Some monitors hang when
+    /// they get commands then.
+    Q_PROPERTY(bool awake READ awake NOTIFY awakeChanged FINAL)
     /// The usual inputs as {name, value}, for pickers.
     Q_PROPERTY(QVariantList commonInputs READ commonInputs CONSTANT FINAL)
 
@@ -30,6 +34,7 @@ public:
     QList<QObject*> list() const;
     bool scanning() const { return scanning_; }
     QString problem() const { return problem_; }
+    bool awake() const { return power_.isOn(); }
     QVariantList commonInputs() const;
 
     /// Looks for monitors that were plugged in or removed.
@@ -44,6 +49,7 @@ public:
 signals:
     void listChanged();
     void scanningChanged();
+    void awakeChanged();
 
 private:
     void onScanned(DeviceResult<DeviceList>& result);
@@ -56,5 +62,6 @@ private:
     int failedScans_ = 0;
     QString problem_;
     QTimer rescanSoon_;
+    DisplayPower power_;
     Worker worker_;
 };
