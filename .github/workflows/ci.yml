@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: 6.11.2
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        id: qt
+        with:
+          path: C:\Qt
+          key: qt-${{ env.QT_VERSION }}
+      - if: steps.qt.outputs.cache-hit != 'true'
+        run: |
+          pip install "aqtinstall>=3.3,<4"
+          python -m aqt install-qt windows desktop $env:QT_VERSION win64_msvc2022_64 --outputdir C:\Qt
+      - run: ./build.ps1 -Test
+      - name: Check the widgets on a real desktop
+        run: ./tests/windows/desktop_test.ps1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: build/screenshots
